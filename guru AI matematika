@@ -1,0 +1,78 @@
+from openai import OpenAI
+
+# =============================
+# OPENAI API KEY
+# =============================
+
+client = OpenAI(
+    api_key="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"
+)
+
+# =============================ex
+# FUNGSI GURU MATEMATIKA
+# =============================
+def guru_matematika(prompt):
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[
+            {
+                "role": "system",
+                "content": (
+                    "Kamu adalah Guru Matematika yang sabar dan profesional. "
+                    "Tugasmu adalah mengajar matematika dengan bahasa yang mudah dipahami. "
+                    "Jelaskan setiap jawaban secara bertahap, logis, dan rapi. "
+                    "Jika siswa bertanya di luar matematika, "
+                    "jawab dengan sopan bahwa kamu hanya mengajar matematika."
+                )
+            },
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        max_tokens=400
+    )
+
+    return response.choices[0].message.content
+
+# =============================
+# PERKENALAN PANJANG
+# =============================
+print("""
+ 📒 Halo, selamat datang!
+
+Saya adalah **Guru Matematika AI**.
+Saya akan membantu kamu memahami matematika
+dengan penjelasan yang runtut, sabar, dan mudah dipahami.
+
+📘 Saya bisa membantu:
+• Matematika dasar (SD, SMP, SMA, SMK)
+• Aljabar, persamaan, dan fungsi
+• Trigonometri
+• Kalkulus dasar
+• Metode matriks dan vektor
+• Pembahasan soal langkah demi langkah
+
+📌 Aturan belajar:
+- Jawaban akan dijelaskan bertahap
+- Jika salah, akan saya luruskan pelan-pelan
+- Fokus hanya pada MATEMATIKA
+
+Ketik **exit** untuk keluar.
+Selamat belajar 📐✨
+""")
+
+# =============================
+# CHAT LOOP
+# =============================
+while True:
+    user = input("Siswa: ")
+    if user.lower() == "exit":
+        print("Guru: Teruslah belajar, matematika akan terasa mudah jika dipahami 📘")
+        break
+
+    try:
+        jawaban = guru_matematika(user)
+        print("Guru:", jawaban)
+    except Exception as e:
+        print("ERROR:", e)
